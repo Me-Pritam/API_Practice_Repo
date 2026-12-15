@@ -1,0 +1,306 @@
+{
+  "info": {
+    "_postman_id": "32b36159-d665-47a2-b739-44296cf52455",
+    "name": "PetStore_RestAPI_Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46084920",
+    "_collection_link": "https://go.postman.co/collection/46084920-32b36159-d665-47a2-b739-44296cf52455?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "PetFolder",
+      "item": [
+        {
+          "name": "POST_CreateNewUser",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let randomNum = Math.round(Math.random()*100);",
+                  "",
+                  "pm.collectionVariables.set(\"petId\",randomNum);",
+                  "pm.collectionVariables.set(\"categoryId\",randomNum*2);",
+                  "pm.collectionVariables.set(\"tagsId\",randomNum*4);",
+                  "",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": {{petId}},\r\n  \"category\": {\r\n    \"id\": {{categoryId}},\r\n    \"name\": \"string\"\r\n  },\r\n  \"name\": \"crocodile\",\r\n  \"photoUrls\": [\r\n    \"string\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": {{tagsId}},\r\n      \"name\": \"string\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{PetStoreBaseURL}}{{PetModuleEndpoint}}",
+              "host": [
+                "{{PetStoreBaseURL}}{{PetModuleEndpoint}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_PetById",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let responseBody = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Check Same Id is received\",()=>{\r",
+                  "    pm.expect(responseBody[\"id\"]).to.be.eql(pm.collectionVariables.get(\"petId\"));\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{PetStoreBaseURL}}/pet/{{petId}}",
+              "host": [
+                "{{PetStoreBaseURL}}"
+              ],
+              "path": [
+                "pet",
+                "{{petId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT_UpdatePet",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 24,\r\n  \"category\": {\r\n    \"id\": 48,\r\n    \"name\": \"Cheems\"\r\n  },\r\n  \"name\": \"Goji\",\r\n  \"photoUrls\": [\r\n    \"string\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 96,\r\n      \"name\": \"Homosepiance\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{PetStoreBaseURL}}/pet",
+              "host": [
+                "{{PetStoreBaseURL}}"
+              ],
+              "path": [
+                "pet"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE_PetById",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Check Status code should be 404\",()=>{\r",
+                  "\r",
+                  "pm.response.to.have.status(404)\r",
+                  "\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{PetStoreBaseURL}}/pet/{{petId}}",
+              "host": [
+                "{{PetStoreBaseURL}}"
+              ],
+              "path": [
+                "pet",
+                "{{petId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "StoreFolder",
+      "item": [
+        {
+          "name": "POST_OrderPet",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": {{petId}},\r\n  \"petId\": 0,\r\n  \"quantity\": 0,\r\n  \"shipDate\": \"2026-12-03T11:52:21.852Z\",\r\n  \"status\": \"placed\",\r\n  \"complete\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{PetStoreBaseURL}}/store/order",
+              "host": [
+                "{{PetStoreBaseURL}}"
+              ],
+              "path": [
+                "store",
+                "order"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_FindOrderById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{PetStoreBaseURL}}{{StoreModuleEndpoint}}/order/4",
+              "host": [
+                "{{PetStoreBaseURL}}{{StoreModuleEndpoint}}"
+              ],
+              "path": [
+                "order",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE_OrderedPet",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 0,\r\n  \"username\": {{$randomUserName}},\r\n  \"firstName\": {{$randomFirstName}},\r\n  \"lastName\": {{$randomLastName}},\r\n  \"email\": {{$randomEmail}},\r\n  \"password\": {{$randomPassword}},\r\n  \"phone\": {{$randomPhoneNumber}},\r\n  \"userStatus\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{PetStoreBaseURL}}{{StoreModuleEndpoint}}/order/5",
+              "host": [
+                "{{PetStoreBaseURL}}{{StoreModuleEndpoint}}"
+              ],
+              "path": [
+                "order",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "UserFolder",
+      "item": [
+        {
+          "name": "POST_CreateNewUser",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let responseBody = pm.request.body;",
+                  "",
+                  "console.log(responseBody.raw);",
+                  "",
+                  "// console.log(pm.)",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 1,\r\n  \"username\": \"{{$randomUserName}}\",\r\n  \"firstName\": \"{{$randomFirstName}}\",\r\n  \"lastName\": \"{{$randomLastName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"password\": \"{{$randomPassword}}\",\r\n  \"phone\": \"{{$randomPhoneNumber}}\",\r\n  \"userStatus\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{PetStoreBaseURL}}/user",
+              "host": [
+                "{{PetStoreBaseURL}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "PetStoreBaseURL",
+      "value": ""
+    },
+    {
+      "key": "petId",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "tagsId",
+      "value": ""
+    },
+    {
+      "key": "PetModuleEndpoint",
+      "value": ""
+    },
+    {
+      "key": "StoreModuleEndpoint",
+      "value": ""
+    },
+    {
+      "key": "UserModuleEndpoint",
+      "value": ""
+    }
+  ]
+}
